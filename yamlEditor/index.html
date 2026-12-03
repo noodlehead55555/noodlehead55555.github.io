@@ -7,16 +7,21 @@
     <title>yaml editor</title>
     <link rel="stylesheet" href="./style.css">
     <link rel="icon" href="./favicon.ico" type="image/x-icon">
+    <!--this is for google fonts-->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Slackey&display=swap" rel="stylesheet">
+    <!---->
   </head>
   <body>
     <div id="background"></div>
     <main>
-        <h1 style="grid-column: 1/3">don't worry i'll make it betterr</h1>
+        <h1 style="grid-column: 1/3">Custom Archipelago YAML Editor</h1>
         <input id="templateChoice" list="templateList" style="grid-column: 1" placeholder="Search templates">
         <datalist id="templateList" style="grid-column: 1"></datalist>
         <input type="file" id="fileInput" name="fileInput" accept=".yaml,.YAML" style="grid-column: 2">
         <div style="grid-column: 1">
-          <input type="text" id="fileName" placeholder="Filename">.yaml
+          <input type="text" id="fileName" placeholder="Filename"><span id="filenametext">.yaml</span>
         </div>
         <input type="button" id="download" name="download" value="Download" onclick="downloadClick()" style="grid-column: 2">
         <div id="editor" style="grid-column: 1/3">

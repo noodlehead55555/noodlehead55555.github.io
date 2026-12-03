@@ -1,7 +1,11 @@
+:root {
+  color-scheme: light dark;
+}
+
 body {
     display: flex;
     justify-content: center;
-    background-color: light-dark(white, white)/*first one is dark mode*/
+    background-color: light-dark(white, rgb(40, 40, 46))
 }
 
 main {
@@ -17,7 +21,7 @@ main {
 #background {
     width: 1250px;
     height: 100%;
-    background-color: lightgray;
+    background-color: light-dark(lightgray, rgb(57, 57, 68));
     position: fixed;
     left: 50%;
     top: 0;
@@ -26,9 +30,17 @@ main {
     z-index: -1;
 }
 
+#filenametext {
+    color: light-dark(black, white)
+}
+
 h1 {
-    font-family: "Comic Sans", "Comic Relief", sans-serif;
+    font-family: "Slackey", sans-serif;
     justify-self: center;
+    color: light-dark(black, white)
+}
+a {
+    color: light-dark(darkblue, lightblue)
 }
 #download {
     justify-self: center;
@@ -62,19 +74,19 @@ h1 {
 #output {
     margin: 0;
     color: transparent;
-    background: rgb(255 255 255 / 60%);
-    /*background: light-dark(
+    /*background: rgb(255 255 255 / 60%);*/
+    background: light-dark(
+        rgb(255 255 255 / 60%),
         rgb(0 0 0 / 60%)
-        rgb(255 255 255 / 60%)
-    );*/
-    caret-color: black;
+    );
+    caret-color: light-dark(black, white);
 }
 
 #fakeOutput {
-    color: black;
+    color: light-dark(black, white);
     pointer-events: none;
-    outline: 1px solid black;
+    outline: 1px solid light-dark(black, white);
     .comment {
-        color: darkgreen
+        color: light-dark(darkgreen, lightgreen)
     }
 }
