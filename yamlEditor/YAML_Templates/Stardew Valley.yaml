@@ -650,7 +650,7 @@ Stardew Valley:
     # Rings: Various rings
     # Hats: Various hats.
     # Decorations: Various decorations and furniture
-    ['Materials', 'Money', 'Farming Items', 'Buff Food', 'Consumables', 'Quality Of Life', 'Decorations', 'Rings', 'Currencies', 'Fishing Items', 'Storage', 'Machines', 'Hats', 'Food', 'Fruit Trees']
+    ['Hats', 'Decorations', 'Rings', 'Storage', 'Money', 'Fruit Trees', 'Materials', 'Buff Food', 'Food', 'Machines', 'Farming Items', 'Quality Of Life', 'Consumables', 'Fishing Items', 'Currencies']
 
   trap_difficulty:
     # When rolling filler items, including resource packs, the game can also roll trap items.

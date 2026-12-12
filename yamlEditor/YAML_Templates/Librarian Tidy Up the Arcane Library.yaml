@@ -1,0 +1,460 @@
+﻿# Q. What is this file?
+# A. This file contains options which allow you to configure your multiworld experience while allowing
+#    others to play how they want as well.
+#
+# Q. How do I use it?
+# A. The options in this file are weighted. This means the higher number you assign to a value, the
+#    more chances you have for that option to be chosen. For example, an option like this:
+#
+#    map_shuffle:
+#      on: 5
+#      off: 15
+#
+#    Means you have 5 chances for map shuffle to occur, and 15 chances for map shuffle to be turned
+#    off.
+#
+# Q. I've never seen a file like this before. What characters am I allowed to use?
+# A. This is a .yaml file. You are allowed to use most characters.
+#    To test if your yaml is valid or not, you can use this website:
+#        http://www.yamllint.com/
+#    You can also verify that your Archipelago options are valid at this site:
+#        https://archipelago.gg/check
+
+# Your name in-game, limited to 16 characters.
+#     {player} will be replaced with the player's slot number.
+#     {PLAYER} will be replaced with the player's slot number, if that slot number is greater than 1.
+#     {number} will be replaced with the counter value of the name.
+#     {NUMBER} will be replaced with the counter value of the name, if the counter value is greater than 1.
+name: Player{number}
+
+# Used to describe your yaml. Useful if you have multiple files.
+description: Default Librarian Tidy Up the Arcane Library Template
+
+game: Librarian Tidy Up the Arcane Library
+requires:
+  version: 0.6.7 # Version of Archipelago required for this yaml to work as expected.
+  game:
+    Librarian Tidy Up the Arcane Library: 3.0.4 # Version of the world required for this yaml to work as expected.
+
+Librarian Tidy Up the Arcane Library:
+  ################
+  # Game Options #
+  ################
+  progression_balancing:
+    # A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.
+    # 
+    # A lower setting means more getting stuck. A higher setting means less getting stuck.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 99
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-99: 0 # random value between 0 and 99
+    disabled: 0 # equivalent to 0
+    normal: 50 # equivalent to 50
+    extreme: 0 # equivalent to 99
+
+  accessibility:
+    # Set rules for reachability of your items/locations.
+    # 
+    # **Full:** ensure everything can be reached and acquired.
+    # 
+    # **Minimal:** ensure what is needed to reach your goal can be acquired.
+    full: 50
+    minimal: 0
+
+  ########
+  # Goal #
+  ########
+  goal:
+    # How much of the library must be tidied to win.
+    # 
+    # full    -- Complete the whole library, both floors (default).
+    # floor_1 -- Complete Floor 1 only (1A-1N); Floor 2 leaves the pool.
+    # floor_2 -- Complete Floor 2 only (2A-2Q); Floor 1 leaves the pool.
+    # custom  -- Win after a number you choose. Set that number in
+    #            custom_goal_row_count or custom_goal_book_count, whichever your
+    #            check_mode counts in. Sections past your goal leave the seed, so you
+    #            are not waiting on items you will never need.
+    # 
+    # individual_book_unlocks on the full goal is slow to generate and is off unless the
+    # host allows it (allow_individual_book_unlocks in host.yaml). So is a custom goal
+    # there that keeps more books than one floor holds (about 1600). A floor goal needs
+    # no permission.
+    full: 50
+    custom: 0
+    floor_1: 0
+    floor_2: 0
+
+  custom_goal_row_count:
+    # How many rows to finish to win, when goal = custom and check_mode = series.
+    # 
+    # Ignored otherwise: the other two check modes count books, through
+    # custom_goal_book_count. Accepts 'random', 'random-low', 'random-high'.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 25
+    # Maximum value is 400
+    200: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-25-400: 0 # random value between 25 and 400
+
+  custom_goal_book_count:
+    # How many books to shelve to win, when goal = custom and check_mode is
+    # booksanity or count.
+    # 
+    # Ignored otherwise: check_mode series counts rows, through custom_goal_row_count.
+    # The library holds 3072 books in 400 rows, so a number that sounds big here is a
+    # shorter run than you might expect. The default is about half the library, which is
+    # close to the length of a floor goal. Accepts 'random', 'random-low',
+    # 'random-high'.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 100
+    # Maximum value is 3072
+    1500: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-100-3072: 0 # random value between 100 and 3072
+
+  ###########
+  # Unlocks #
+  ###########
+  unlock_mode:
+    # Choose how book series are unlocked.
+    # 
+    # random_series_bundles (default) -- each Series Bundle item opens a group of
+    #     series_per_unlock series. Bundles are numbered and arrive in any order. The
+    #     smallest item pool, and the classic setup.
+    # individual_series_unlocks -- one unlock item per series, about 400 of them.
+    #     Every bookcase is open from the start.
+    # random_book_bundle -- each Progressive Book Bundle hands you the next
+    #     books_per_bundle books of the seed's order, drawn from anywhere in the
+    #     library, ignoring series. With check_mode: series the order is laid out so
+    #     that a series finishes at a steady rate. numbered_book_bundles makes each
+    #     bundle its own item instead.
+    # individual_book_unlocks -- one unlock item per book, about 3000 of them. Every
+    #     bookcase is open from the start. Much the biggest pool: with check_mode:
+    #     series it is switched to booksanity, since 3000 items cannot sit in 400 row
+    #     checks, and on the full goal, or a custom goal larger than a floor, it needs the
+    #     host's permission (allow_individual_book_unlocks in host.yaml) because it is slow
+    #     to generate.
+    random_series_bundles: 50
+    individual_series_unlocks: 0
+    random_book_bundle: 0
+    individual_book_unlocks: 0
+
+  series_per_unlock:
+    # How many series each Series Bundle holds. Lower means more
+    # unlocks with smaller impact; higher means fewer, bigger ones. (Below 3 makes a
+    # long unlock chain that's hard to place in tight seeds, so 3 is the minimum.)
+    # 
+    # Only applies to the random_series_bundles mode; the other three hand out series
+    # or books directly, so they ignore it.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 3
+    # Maximum value is 10
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-3-10: 0 # random value between 3 and 10
+
+  books_per_bundle:
+    # How many books arrive in each bundle. random_book_bundle only.
+    # 
+    # Higher means fewer, bigger deliveries. Raised automatically if the seed would need
+    # more bundles than it has checks to put them in, and a little further with
+    # check_mode: series or count so the checks stay fillable.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 2
+    # Maximum value is 50
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-2-50: 0 # random value between 2 and 50
+
+  numbered_book_bundles:
+    # Give every Book Bundle its own number (Book Bundle 1, Book Bundle 2, ...) so a hint
+    # can target the exact one. random_book_bundle only.
+    # 
+    # Off (default): bundles are copies of one item, Progressive Book Bundle, that open the
+    # seed's book order in sequence. The tracker still tells you which bundle holds a book.
+    # On: each bundle is its own item and they arrive in any order. This makes generation
+    # noticeably slower with check_mode: count, so the host has to allow it
+    # (allow_numbered_book_bundles in host.yaml).
+    'false': 50
+    'true': 0
+
+  starting_series_count:
+    # How many series you begin with unlocked. Always includes at least one whose
+    # row is on the starting bookcase, so your first check is available right away.
+    # 
+    # random_series_bundles / individual_series_unlocks: that many series.
+    # random_book_bundle: enough bundles to cover that many series, so what you
+    # actually start with depends on books_per_bundle.
+    # individual_book_unlocks: that many series' worth of random books -- each count
+    # rolls a series size (3, 5, or 10 volumes), so e.g. 5 starts you with roughly
+    # 15-50 random individual books, not whole series.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 5
+    # Maximum value is 25
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-5-25: 0 # random value between 5 and 25
+
+  bookcase_unlocks:
+    # How the bookcases open up.
+    # 
+    # progressive (default) -- one item per bookcase, so a section opens a few shelves
+    #     at a time.
+    # whole -- one item per section, opening all of its bookcases at once.
+    # unlocked -- every bookcase is open from the start.
+    # 
+    # The two individual unlock modes are always unlocked.
+    progressive: 50
+    whole: 0
+    unlocked: 0
+
+  spare_book_item_percent:
+    # Spare Series Bundle copies, as a percentage, so you do not need every one of
+    # them to finish.
+    # 
+    # On goal: custom it sets how much of the library the seed keeps past your goal.
+    # A goal of 200 rows and 10% spare leads to at least 220 series in the pool.
+    # A book-counted goal of 1500 books and 10% spare has at least 1650 books in it.
+    # 
+    # Past 20% only works on goal: custom, and only when the host allows it
+    # (allow_high_spare_book_percent in host.yaml). Other goals are held to 20%. The
+    # kept amount never goes past the whole library, so 100% on a large goal keeps it all.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 100
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-100: 0 # random value between 0 and 100
+
+  spare_shelf_items:
+    # Spare Progressive Shelf Unlock copies, as a count per bookcase, so you do not
+    # need every one of them to open a section.
+    # 
+    # Full and floor goals with random_series_bundles and bookcase_unlocks: progressive.
+    # The other bookcase settings hand out whole sections or none at all, so there is
+    # nothing for a spare copy to open. A seed with no room for the number you pick uses
+    # fewer and says so during generation.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 3
+    0: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-3: 0 # random value between 0 and 3
+
+  ##########
+  # Checks #
+  ##########
+  check_mode:
+    # Choose what earns you a check.
+    # 
+    # series (default) -- finishing a whole row.
+    # booksanity -- shelving any single book correctly.
+    # count -- every check_interval books you shelve.
+    # 
+    # One pairing cannot be built: individual_book_unlocks with series, since 3000
+    # book items cannot sit in 400 row checks. It is switched to booksanity, and
+    # generation says so.
+    series: 50
+    booksanity: 0
+    count: 0
+
+  check_interval:
+    # How many books you shelve between checks, when check_mode is count.
+    # 
+    # Lower means more checks, each worth less. A seed needs enough checks to hold all of
+    # its items, so an interval that is too wide is brought down to fit, and the generation
+    # log tells you what it landed on.
+    # 
+    # With random_book_bundle the two settings are tied: the interval can be at most about
+    # books_per_bundle divided by 2.5. Five books or fewer per bundle means a check every
+    # book; 10 per bundle allows a check every 3; 25 per bundle allows every 6 to 9,
+    # depending on bookcase_unlocks. count_bundle_preference decides which of the two
+    # gives way.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 100
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-100: 0 # random value between 1 and 100
+
+  count_bundle_preference:
+    # With random_book_bundle and check_mode: count, the size of your bundles and how
+    # often you get a check are tied together: smaller bundles need checks closer
+    # together. If the two settings you picked cannot both be kept, this decides which
+    # one wins.
+    # 
+    # narrow_interval (default): your bundle size stays as you set it, and checks come
+    #     more often than you asked for.
+    # widen_bundle: your check interval stays as you set it, and each bundle holds more
+    #     books than you asked for.
+    # 
+    # Either way the generation log tells you the numbers it settled on. The other unlock
+    # modes are not affected.
+    narrow_interval: 50
+    widen_bundle: 0
+
+  #############
+  # Item Pool #
+  #############
+  magic_skills_enabled:
+    # Which magic skills can turn up. Take out any you would rather not be given.
+    # 
+    # Dropping a skill also drops its Mastery and its Fatigue trap. What it held becomes
+    # filler, and nothing in logic needs magic, so a shorter list only changes what you find.
+    ['Assemble', 'Sort', 'Auto-Shelving', 'Insight', 'Shelf Guide']
+
+  vanilla_caps:
+    # Keep your magic skills and book capacity at the base game's maximum.
+    # 
+    # Off (default): this randomizer makes you stronger than the base game ever does. Each magic
+    # skill can go up to five steps past its normal maximum through Mastery items (shorter cooldowns,
+    # longer effects), and Book Capacity items let you carry up to 40 books instead of the game's 15.
+    # On: there are no Mastery or Book Capacity items. Skills top out where the base game's do
+    # and you carry at most 15 books. Their places go to filler.
+    'false': 50
+    'true': 0
+
+  local_filler:
+    # Keep this game's filler items in your own world.
+    # 
+    # On (default): Librarian filler fills your own locations instead of scattering
+    # into other players' worlds; your meaningful items still circulate. Recommended,
+    # since Librarian adds a lot of checks.
+    # Off: filler is distributed across the multiworld like anything else.
+    # Has no effect in a solo game.
+    'false': 0
+    'true': 50
+
+  #########
+  # Traps #
+  #########
+  trap_percentage:
+    # Share of your filler items that become traps, as a percentage.
+    # 
+    # 0 means no traps at all; the default is 10. Traps only ever replace filler, never anything
+    # a check or the goal depends on, and every one of them is temporary: nothing a trap does
+    # is saved into your game. Which traps appear is set by trap_weights.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 100
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-100: 0 # random value between 0 and 100
+
+  trap_weights:
+    # How likely each trap is when a filler item becomes a trap. A weight of 0 turns that
+    # trap off. The names below are the option keys; the items in the multiworld are called, for
+    # example, Floor Shuffle Trap, or Sort Fatigue Trap for the Sort skill.
+    # 
+    # Fatigue: one skill recovers slowly for two minutes.
+    # Floor Shuffle: the loose books on the floor swap places.
+    # Veil: the loose books you can pick up are hidden for 30 seconds, then come back.
+    # Butterfingers: some of the books in your hands (one up to all) fall beside you.
+    # Scramble Shelf: a few books of a row you have not finished trade places.
+    # Shelf Spill: a few books of a row you have not finished fall out onto the floor in front of
+    # their bookcase.
+    # The two shelf traps never touch a finished row, so a row you completed, and its check, stay
+    # done.
+    # By default the shelf traps have weight 1 and the others 2, so each shelf trap comes about
+    # half as often as each of the others.
+    Butterfingers: 2
+    Fatigue: 2
+    Floor Shuffle: 2
+    Scramble Shelf: 1
+    Shelf Spill: 1
+    Veil: 2
+
+  ###############
+  # The Library #
+  ###############
+  book_visibility:
+    # How books from locked series look before you unlock them.
+    # 
+    # hidden -- locked books are invisible and non-grabbable; the library fills in as
+    #           you unlock series (default).
+    # stacks -- locked books stay visible but non-grabbable -- you walk through them.
+    #           Pick this for a full-looking library or to avoid any hide glitches.
+    hidden: 50
+    stacks: 0
+
+  only_unward_shelfable_books:
+    # Require both the series unlock and its bookcase before a book can be picked up.
+    # 
+    # On (default): a book stays hidden until its series and its bookcase are both open,
+    # so every book you are holding has a shelf waiting for it.
+    # 
+    # Off: a book is grabbable as soon as it is sent to you, and can go on any shelf you
+    # have. Getting every check may then mean shelving a series, taking it back off, and
+    # cycling another one through the same shelf.
+    'false': 0
+    'true': 50
+
+  ###########################
+  # Item & Location Options #
+  ###########################
+  local_items:
+    # Forces these items to be in their native world.
+    []
+
+  non_local_items:
+    # Forces these items to be outside their native world.
+    []
+
+  start_inventory:
+    # Start with the specified amount of these items. Example: "Bomb: 1"
+    {}
+
+  start_hints:
+    # Start with these item's locations prefilled into the ``!hint`` command.
+    []
+
+  start_location_hints:
+    # Start with these locations and their item prefilled into the ``!hint`` command.
+    []
+
+  exclude_locations:
+    # Prevent these locations from having an important item.
+    []
+
+  priority_locations:
+    # Prevent these locations from having an unimportant item.
+    []
+
+  item_links:
+    # Share part of your item pool with other players.
+    []
+
+  plando_items:
+    # Generic items plando.
+    []
