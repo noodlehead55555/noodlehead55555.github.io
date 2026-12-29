@@ -84,7 +84,7 @@ Autopelago:
     # - **Stylish:** Better RNG
     # - **Confident:** Ignore a trap
     # - **Smart:** Next check is progression
-    ['Well Fed', 'Smart', 'Confident', 'Lucky', 'Energized', 'Stylish']
+    ['Confident', 'Lucky', 'Well Fed', 'Smart', 'Stylish', 'Energized']
 
   enabled_traps:
     # Enables various traps that affect how the rat behaves. All are enabled by default.
@@ -96,7 +96,7 @@ Autopelago:
     # - **Startled:** Run towards start
     # - **Conspiratorial:** Next check is trap
     # - **Poison:** Dies
-    ['Sluggish', 'Poison', 'Conspiratorial', 'Startled', 'Distracted', 'Unlucky', 'Upset Tummy']
+    ['Poison', 'Startled', 'Upset Tummy', 'Unlucky', 'Distracted', 'Conspiratorial', 'Sluggish']
 
   lactose_intolerant:
     # Replaces all references to lactose-containing products with less offensive ones.

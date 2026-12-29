@@ -631,7 +631,7 @@ Stardew Valley:
     # Bite Rate: Shorter delay to get a bite when fishing
     # Fish Trap: Effect similar to the Trap Bobber, but weaker
     # Fishing Bar Size: Increased Fishing Bar Size
-    ['Bite Rate', 'Defense', 'Luck']
+    ['Bite Rate', 'Luck', 'Defense']
 
   allowed_filler_items:
     # Types of filler items that can be generated for this slot. All allowed fillers have the same odds, and duplicates can roll
@@ -650,7 +650,7 @@ Stardew Valley:
     # Rings: Various rings
     # Hats: Various hats.
     # Decorations: Various decorations and furniture
-    ['Hats', 'Decorations', 'Rings', 'Storage', 'Money', 'Fruit Trees', 'Materials', 'Buff Food', 'Food', 'Machines', 'Farming Items', 'Quality Of Life', 'Consumables', 'Fishing Items', 'Currencies']
+    ['Rings', 'Consumables', 'Hats', 'Quality Of Life', 'Food', 'Machines', 'Money', 'Fishing Items', 'Farming Items', 'Fruit Trees', 'Materials', 'Decorations', 'Buff Food', 'Currencies', 'Storage']
 
   trap_difficulty:
     # When rolling filler items, including resource packs, the game can also roll trap items.

@@ -368,7 +368,7 @@ Dark Souls III:
   ###########################
   exclude_locations:
     # Prevent these locations from having an important item.
-    ['Upgrade', 'Small Souls', 'Miscellaneous', 'Hidden', 'Small Crystal Lizards']
+    ['Small Crystal Lizards', 'Miscellaneous', 'Hidden', 'Upgrade', 'Small Souls']
 
   excluded_location_behavior:
     # How to choose items for excluded locations in DS3.

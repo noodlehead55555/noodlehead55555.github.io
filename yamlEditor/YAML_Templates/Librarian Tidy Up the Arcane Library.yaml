@@ -329,7 +329,7 @@ Librarian Tidy Up the Arcane Library:
     # 
     # Dropping a skill also drops its Mastery and its Fatigue trap. What it held becomes
     # filler, and nothing in logic needs magic, so a shorter list only changes what you find.
-    ['Assemble', 'Sort', 'Auto-Shelving', 'Insight', 'Shelf Guide']
+    ['Insight', 'Shelf Guide', 'Assemble', 'Auto-Shelving', 'Sort']
 
   vanilla_caps:
     # Keep your magic skills and book capacity at the base game's maximum.
